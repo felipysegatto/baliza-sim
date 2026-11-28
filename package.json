@@ -1,0 +1,23 @@
+{
+  "name": "baliza-sim",
+  "productName": "Simulador de Baliza",
+  "version": "1.0.0",
+  "description": "Simulador de baliza para novos motoristas",
+  "main": "main.js",
+  "author": "felipysegatto",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --publish never",
+    "release": "electron-builder --win --publish always"
+  },
+  "dependencies": { "electron-updater": "^6.3.9" },
+  "devDependencies": { "electron": "^33.2.0", "electron-builder": "^25.1.8" },
+  "build": {
+    "appId": "com.felipysegatto.baliza",
+    "productName": "Simulador de Baliza",
+    "win": { "target": "nsis" },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true },
+    "files": ["main.js", "index.html", "package.json"],
+    "publish": [{ "provider": "github", "owner": "felipysegatto", "repo": "baliza-sim" }]
+  }
+}
